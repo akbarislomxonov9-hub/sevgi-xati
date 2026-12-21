@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SkanerRouteImport } from './routes/skaner'
+import { Route as XatlarRouteImport } from './routes/xatlar'
+import { Route as YaratishRouteImport } from './routes/yaratish'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SkanerRoute = SkanerRouteImport.update({
+  id: '/skaner',
+  path: '/skaner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const XatlarRoute = XatlarRouteImport.update({
+  id: '/xatlar',
+  path: '/xatlar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YaratishRoute = YaratishRouteImport.update({
+  id: '/yaratish',
+  path: '/yaratish',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/skaner': typeof SkanerRoute
+  '/xatlar': typeof XatlarRoute
+  '/yaratish': typeof YaratishRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/skaner': typeof SkanerRoute
+  '/xatlar': typeof XatlarRoute
+  '/yaratish': typeof YaratishRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/skaner': typeof SkanerRoute
+  '/xatlar': typeof XatlarRoute
+  '/yaratish': typeof YaratishRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/skaner' | '/xatlar' | '/yaratish'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/skaner' | '/xatlar' | '/yaratish'
+  id: '__root__' | '/' | '/skaner' | '/xatlar' | '/yaratish'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SkanerRoute: typeof SkanerRoute
+  XatlarRoute: typeof XatlarRoute
+  YaratishRoute: typeof YaratishRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/skaner': {
+      id: '/skaner'
+      path: '/skaner'
+      fullPath: '/skaner'
+      preLoaderRoute: typeof SkanerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/xatlar': {
+      id: '/xatlar'
+      path: '/xatlar'
+      fullPath: '/xatlar'
+      preLoaderRoute: typeof XatlarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yaratish': {
+      id: '/yaratish'
+      path: '/yaratish'
+      fullPath: '/yaratish'
+      preLoaderRoute: typeof YaratishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SkanerRoute: SkanerRoute,
+  XatlarRoute: XatlarRoute,
+  YaratishRoute: YaratishRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

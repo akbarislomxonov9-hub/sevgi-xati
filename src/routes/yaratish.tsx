@@ -1,0 +1,4 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Builder } from '@/components/yurakxat/builder';
+export const Route=createFileRoute('/yaratish')({validateSearch:(s:Record<string,unknown>):{template?:string,edit?:string}=>({...typeof s['template']==='string'?{template:s['template']}: {},...typeof s['edit']==='string'?{edit:s['edit']}: {}}),head:()=>({meta:[{title:'Xat yaratish — YurakXat'},{name:'description',content:'Sevgan insoningiz uchun ko‘p sahifali, stikerli va parolli romantik xat yarating.'},{property:'og:title',content:'Xat yaratish — YurakXat'},{property:'og:description',content:'O‘z so‘zlaringiz bilan yurakdan yurakka xat.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Create});
+function Create(){const {template,edit}=Route.useSearch();return <Builder template={template} edit={edit}/>;}

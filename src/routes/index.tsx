@@ -1,23 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Feather, QrCode, Heart, Sparkles, LockKeyhole, ScanLine } from 'lucide-react';
+import { QRArt } from '@/components/yurakxat/qr';
+import { Sticker } from '@/components/yurakxat/stickers';
+import { Features } from '@/components/yurakxat/common';
+import { Reader } from '@/components/yurakxat/reader';
+import { unpack, type Wire } from '@/lib/letters';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'YurakXat — Yurakdan yurakka'},{name:'description',content:'Sevgan insoningiz uchun maxsus xat yozing. So‘zlaringizni yurakchali QR kod, stiker va sirli konvert bilan ulashing.'},{property:'og:title',content:'YurakXat — Yurakdan yurakka'},{property:'og:description',content:'Ba’zi tuyg‘ular bir xatga sig‘adi. Sevgan insoningizga unutilmas xat yarating.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Home});
+const templates=[{name:'Sodda sevgi e’tirofi',text:'Eng oddiy so‘zlarda — eng katta tuyg‘ular.',subtitle:'Senga aytadigan\ngapim bor…',kind:12,theme:0,category:'SEVGI XATI'},{name:'Tug‘ilgan kun syurprizi',text:'Uning kunini yanada unutilmas qiling.',subtitle:'Bugun —\nsening kuning!',kind:17,theme:1,category:'TABRIK XATI'},{name:'Uchrashuvga taklif',text:'Chiroyli uchrashuv chiroyli taklifdan boshlanadi.',subtitle:'Birga vaqt\no‘tkazamizmi?',kind:13,theme:3,category:'TAKLIFNOMA'},{name:'Tanishuv yubileyi',text:'Sizning hikoyangiz, sizning eng go‘zal kuningiz.',subtitle:'Yana bir yil.\nYana sen bilan.',kind:14,theme:2,category:'BIZNING HIKOYAMIZ'}];
+function Home(){const [wire,setWire]=useState<Wire|null>(null),[error,setError]=useState(''),[ready,setReady]=useState(false);useEffect(()=>{function load(){setWire(null);setError('');if(window.location.hash.startsWith('#xat=')){try{setWire(unpack(window.location.hash.slice(5)));}catch{setError('Bu xat havolasi ochilmadi. Yuborgan insondan to‘liq havolani qayta so‘rang.');}}setReady(true);}load();window.addEventListener('hashchange',load);return ()=>window.removeEventListener('hashchange',load);},[]);if(wire)return <Reader wire={wire}/>;if(error)return <main className="link-error"><Heart size={38}/><h1>Xatni ochib bo‘lmadi</h1><p>{error}</p><Link className="button" to="/skaner">Skanerni ochish</Link></main>;
+return <main><section className="home-hero"><div className="hero-copy"><p className="eyebrow"><span className="eyebrow-line"/> YURAKDAN YURAKKA</p><h1>Ba’zi tuyg‘ular<br/><em>bir xatga</em> sig‘adi.</h1><p className="hero-description">Aytishga qiynalgan so‘zlaringiz, kutilmagan syurprizlar<br className="desktop-break"/> va faqat ikkingiz biladigan sirlar. Hammasi bir xatda.</p><div className="hero-actions"><Link to="/yaratish" className="button button-large">Xat yaratish <ArrowUpRight size={19}/></Link><Link to="/skaner" className="hero-secondary"><ScanLine size={19}/> QR kodni ochish</Link></div><Features/><div className="hero-personal-note"><span className="handdrawn-arrow">↳</span><span>Kichik bir xat. Katta bir tabassum.</span></div></div><div className="hero-art"><div className="art-caption"><span>So‘zlaringizga bir oz sehr qo‘shing</span><span className="caption-arrow">↘</span></div><div className="hero-qr-card"><div className="card-topline"><span>FAQAT SEN UCHUN</span><Heart size={13} strokeWidth={1.5}/></div><h2>Kimga: <em>Sevgilim</em></h2><div className="hero-qr"><QRArt/></div><p className="secret-caption">Yolg‘iz qolganingda och.</p><div className="card-small-divider"/><p className="card-signature">YurakXat <Heart size={9}/></p></div><Sticker kind={0} className="hero-bunny"/><div className="art-lower-note"><Heart size={15}/><span>Bir skan — ming tuyg‘u.</span></div></div></section>
+<div className="home-divider"><span>Yozing. Bezat­ing. Yuragiga yetkazing.</span><Heart size={17} strokeWidth={1.2}/><span>Masofalar emas, tuyg‘ular muhim.</span></div>
+<section className="templates-section"><div className="section-header"><div><p className="eyebrow">HAR BIR TUYG‘UGA BIR XAT</p><h2>Qaysi hikoyadan boshlaymiz?</h2><p className="subtext">Tayyor andozani tanlang, o‘z muhabbatingiz bilan to‘ldiring.</p></div><Link to="/yaratish" className="text-button">O‘zim yozaman <ArrowUpRight size={17}/></Link></div><div className="template-grid">{templates.map((t,i)=><Link key={t.name} to="/yaratish" search={{template:String(i)}} className="template-card"><div className={`template-preview theme-${t.theme}`}><span className="template-category">{t.category}</span><h3>{t.subtitle}</h3><Sticker kind={t.kind}/><span className="template-page-count">4 sahifali hikoya</span></div><div className="template-info"><h3>{t.name}<ArrowUpRight size={16}/></h3><p>{t.text}</p></div></Link>)}</div></section>
+<section className="how-section"><div className="how-heading"><p className="eyebrow">ODDIY. SHAXSIY. UNUTILMAS.</p><h2>Uch qadamda — uning yuragiga.</h2></div><div className="how-grid">{[{n:'01',icon:Feather,title:'Yuragingizdan yozing',text:'Andoza tanlang yoki bo‘sh qog‘ozdan boshlang. Bu yerda eng chiroyli so‘zlar — sizning so‘zlaringiz.'},{n:'02',icon:Sparkles,title:'O‘ziga xos qiling',text:'Shirin stikerlar, nafis qog‘oz va sirli parol. Xatingizga faqat sizlarga xos kayfiyat bering.'},{n:'03',icon:QrCode,title:'Muhabbatni ulashing',text:'Yurakchali QR kartani yuboring yoki chop eting. U ochadi. O‘qiydi. Tabassum qiladi.'}].map(step=><div className="how-step" key={step.n}><div className="step-top"><step.icon size={25} strokeWidth={1.3}/><span>{step.n}</span></div><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></section><section className="bottom-cta"><Heart size={29} strokeWidth={1.2}/><h2>Unga aytadigan gapingiz bormi?</h2><p>Ba’zan bir xat hammasini o‘zgartiradi.</p><Link to="/yaratish" className="button">Birinchi so‘zni yozing <ArrowRight size={17}/></Link><span className="cta-privacy"><LockKeyhole size={13}/> Ro‘yxatdan o‘tish shart emas. Xatingiz — faqat sizniki.</span></section><span className="sr-only" data-testid="home-ready">{ready?'Tayyor':'Yuklanmoqda'}</span></main>}
